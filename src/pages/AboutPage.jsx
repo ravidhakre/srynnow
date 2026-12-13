@@ -9,7 +9,7 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import IconResolver from '../components/IconResolver';
-import { usePageMeta } from '../hooks/usePageMeta';
+import { usePageMeta, SITE_ORIGIN } from '../hooks/usePageMeta';
 import {
   BRAND,
   WORK_PROCESS_STEPS,
@@ -20,10 +20,19 @@ import {
 
 export default function AboutPage() {
   usePageMeta({
-    title: 'About SRYN Media | SRYN MANAGEMENT PVT LTD — Digital Marketing Agency in Agra',
+    title: 'About SRYN Media | Digital Marketing Agency in Agra, India',
     description:
-      'Learn about SRYN Media, a digital marketing and business growth agency under SRYN MANAGEMENT PVT LTD in Agra, Uttar Pradesh.',
+      'Learn about SRYN Media (SRYN MANAGEMENT PVT LTD), a digital marketing agency in Patel Nagar, Agra serving local businesses and clients across India.',
     path: '/about',
+    image: '/images/about-agency-team.jpg',
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+        { '@type': 'ListItem', position: 2, name: 'About Us', item: `${SITE_ORIGIN}/about` },
+      ],
+    },
   });
 
   return (
@@ -40,16 +49,11 @@ export default function AboutPage() {
                 Helping Growing Businesses Build Trust &amp; Visibility Online.
               </h1>
               <p className="mt-4 text-base leading-relaxed text-brand-muted sm:text-lg">
-                <strong className="font-semibold text-brand-navy">{BRAND.name}</strong> is the
-                digital marketing and business growth agency operated by{' '}
-                <strong className="font-semibold text-brand-navy">{BRAND.legalName}</strong>,
-                headquartered in Patel Nagar, Agra, Uttar Pradesh.
+                {BRAND.canonicalDescription}
               </p>
               <p className="mt-3 text-base leading-relaxed text-brand-muted">
-                We partner with small and medium businesses to turn inconsistent online profiles
-                into clear, trustworthy, and engaging digital channels through social media
-                management, targeted advertising, clean websites, SEO, and practical AI-assisted
-                workflows.
+                We partner with small and medium businesses in Agra and across India to turn
+                inconsistent online profiles into clear, trustworthy, and engaging digital channels.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3.5">
@@ -78,7 +82,10 @@ export default function AboutPage() {
               <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white p-2.5 shadow-card">
                 <img
                   src="/images/about-agency-team.jpg"
-                  alt="SRYN Media digital marketing and creative strategy team in Agra"
+                  alt="SRYN Media digital marketing and creative strategy team in Agra, India"
+                  width={1000}
+                  height={750}
+                  decoding="async"
                   className="aspect-[4/3] w-full rounded-2xl object-cover"
                 />
               </div>

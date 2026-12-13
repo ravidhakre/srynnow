@@ -22,7 +22,7 @@ export default function BrandLogo({ showSubtext = false, compact = false }) {
           }`}
         >
           <span className="text-brand-navy">SRYN</span>{' '}
-          <span className="text-brand-orange">Media</span>
+          <span className="text-[#C95A04]">Media</span>
         </span>
         {showSubtext && (
           <span className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-brand-muted">

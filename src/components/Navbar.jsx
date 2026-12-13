@@ -87,7 +87,7 @@ export default function Navbar() {
           {/* Left: Brand Logo */}
           <Link
             to="/"
-            aria-label="SRYN Media Home"
+            title="SRYN Media Home"
             className="focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2 rounded-xl"
           >
             <BrandLogo />
@@ -228,7 +228,7 @@ export default function Navbar() {
 
             <Link
               to="/contact?intent=free-consultation"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-brand-orange px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-brand-orangeHover hover:shadow-md"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-[#D96506] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#BE5604] hover:shadow-md"
             >
               <span>Get Started</span>
               <ArrowRight className="h-4 w-4" />

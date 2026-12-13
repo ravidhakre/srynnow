@@ -27,7 +27,7 @@ export default function PricingSection({ compactHeading = false }) {
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${
                 pkg.recommended
-                  ? 'bg-brand-orange text-white'
+                  ? 'bg-[#C95A04] text-white'
                   : 'bg-brand-navy text-white'
               }`}
             >
@@ -77,10 +77,10 @@ export default function PricingSection({ compactHeading = false }) {
             rel="noopener noreferrer"
             className={`flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold transition-all duration-200 ${
               pkg.recommended
-                ? 'bg-brand-orange text-white shadow-sm hover:bg-brand-orangeHover hover:shadow-md'
+                ? 'bg-[#D96506] text-white shadow-sm hover:bg-[#BE5604] hover:shadow-md'
                 : pkg.premium
                 ? 'bg-brand-navy text-white shadow-sm hover:bg-brand-blue hover:shadow-md'
-                : 'border border-brand-navy/20 bg-brand-lightBlue/60 text-brand-navy hover:border-brand-orange hover:bg-brand-orange hover:text-white'
+                : 'border border-brand-navy/20 bg-brand-lightBlue/60 text-brand-navy hover:border-[#D96506] hover:bg-[#D96506] hover:text-white'
             }`}
           >
             <MessageCircle className="h-4 w-4" />
@@ -122,17 +122,19 @@ export default function PricingSection({ compactHeading = false }) {
           {featuredRow.map(renderCard)}
         </div>
 
-        {/* Important Ad Spend Disclaimer */}
+        {/* Important Ad Spend Disclaimer & Crawlable Plan Summary */}
         <div className="mx-auto mt-10 max-w-3xl rounded-2xl border border-brand-blue/20 bg-white px-5 py-4 shadow-soft">
           <div className="flex items-start gap-3">
             <Info className="mt-0.5 h-5 w-5 shrink-0 text-brand-blue" />
             <div className="text-sm text-brand-ink leading-relaxed">
-              <p className="font-semibold text-brand-navy">
-                Advertising spend, where applicable, is paid separately by the client.
+              <p className="font-bold text-brand-navy">
+                Advertising budget is separate from agency management fees.
               </p>
               <p className="mt-1 text-brand-muted">
-                Listed prices apply to Social Media Management deliverables shown above. Need paid
-                ad campaigns, a business website, or SEO? Explore our custom quote services below.
+                SRYN Media Social Media Management monthly plans are Starter (₹3,000/month), Growth
+                (₹5,000/month), Professional (₹8,000/month), Business Premium (₹15,000/month), and
+                Enterprise (₹25,000/month). Advertising spend, where applicable, is paid separately
+                by the client directly to Meta, LinkedIn, or Google.
               </p>
             </div>
           </div>

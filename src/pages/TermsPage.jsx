@@ -1,15 +1,23 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Info } from 'lucide-react';
-import { usePageMeta } from '../hooks/usePageMeta';
+import { ArrowLeft } from 'lucide-react';
+import { usePageMeta, SITE_ORIGIN } from '../hooks/usePageMeta';
 import { BRAND } from '../data/siteData';
 
 export default function TermsPage() {
   usePageMeta({
     title: 'Terms & Conditions | SRYN Media (SRYN MANAGEMENT PVT LTD)',
     description:
-      'Terms and Conditions for digital marketing and web services provided by SRYN Media (SRYN MANAGEMENT PVT LTD).',
+      'Terms and Conditions for digital marketing, social media, SEO, and website services provided by SRYN Media (SRYN MANAGEMENT PVT LTD).',
     path: '/terms',
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+        { '@type': 'ListItem', position: 2, name: 'Terms & Conditions', item: `${SITE_ORIGIN}/terms` },
+      ],
+    },
   });
 
   return (
@@ -31,15 +39,6 @@ export default function TermsPage() {
           <p className="mt-2 text-sm text-brand-muted">Effective Year: 2026</p>
         </div>
 
-        <div className="mt-6 flex items-start gap-3 rounded-2xl border border-brand-orange/25 bg-brand-lightOrange/50 p-4 text-xs leading-relaxed text-brand-ink sm:text-sm">
-          <Info className="mt-0.5 h-5 w-5 shrink-0 text-brand-orange" />
-          <p>
-            <strong>Draft Notice:</strong> These Terms &amp; Conditions provide clear, professional
-            placeholder terms for <strong>{BRAND.name}</strong> (<strong>{BRAND.legalName}</strong>)
-            and should be reviewed and finalized prior to commercial publication.
-          </p>
-        </div>
-
         <div className="mt-8 space-y-7 text-sm leading-relaxed text-brand-ink sm:text-base">
           <section>
             <h2 className="text-xl font-bold text-brand-navy">1. Scope of Services</h2>
@@ -54,11 +53,12 @@ export default function TermsPage() {
           <section>
             <h2 className="text-xl font-bold text-brand-navy">2. Pricing &amp; Advertising Spend</h2>
             <p className="mt-2 text-brand-muted">
-              Published Social Media Management package fees apply strictly to the deliverables
-              stated in each monthly package. Advertising spend on third-party platforms (such as
-              Meta or Google), where applicable, is paid separately by the client directly to the
-              respective platform. Custom services such as websites, SEO, and paid ad management are
-              quoted separately based on project requirements.
+              Advertising spend is separate from agency management fees. Published Social Media
+              Management package fees apply strictly to the deliverables stated in each monthly
+              package. Advertising spend on third-party platforms (such as Meta or Google), where
+              applicable, is paid separately by the client directly to the respective platform.
+              Custom services such as websites, SEO, and paid ad management are quoted separately
+              based on project requirements.
             </p>
           </section>
 

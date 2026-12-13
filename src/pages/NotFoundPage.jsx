@@ -5,9 +5,10 @@ import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function NotFoundPage() {
   usePageMeta({
-    title: 'Page Not Found | SRYN Media',
+    title: '404 Page Not Found | SRYN Media',
     description: 'The requested page could not be found on SRYN Media.',
-    path: '/',
+    path: '/404',
+    noindex: true,
   });
 
   return (

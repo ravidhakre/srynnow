@@ -1,15 +1,23 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Info } from 'lucide-react';
-import { usePageMeta } from '../hooks/usePageMeta';
+import { ArrowLeft } from 'lucide-react';
+import { usePageMeta, SITE_ORIGIN } from '../hooks/usePageMeta';
 import { BRAND } from '../data/siteData';
 
 export default function PrivacyPolicyPage() {
   usePageMeta({
     title: 'Privacy Policy | SRYN Media (SRYN MANAGEMENT PVT LTD)',
     description:
-      'Privacy Policy for SRYN Media operated by SRYN MANAGEMENT PVT LTD, Agra, Uttar Pradesh, India.',
+      'Privacy Policy for SRYN Media operated by SRYN MANAGEMENT PVT LTD in Agra, Uttar Pradesh, India.',
     path: '/privacy-policy',
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+        { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: `${SITE_ORIGIN}/privacy-policy` },
+      ],
+    },
   });
 
   return (
@@ -29,15 +37,6 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="mt-2 text-sm text-brand-muted">Effective Year: 2026</p>
-        </div>
-
-        <div className="mt-6 flex items-start gap-3 rounded-2xl border border-brand-orange/25 bg-brand-lightOrange/50 p-4 text-xs leading-relaxed text-brand-ink sm:text-sm">
-          <Info className="mt-0.5 h-5 w-5 shrink-0 text-brand-orange" />
-          <p>
-            <strong>Draft Notice:</strong> This Privacy Policy provides clear, standard placeholder
-            legal language for <strong>{BRAND.name}</strong> (<strong>{BRAND.legalName}</strong>)
-            and should be reviewed and finalized by legal counsel before final commercial rollout.
-          </p>
         </div>
 
         <div className="mt-8 space-y-7 text-sm leading-relaxed text-brand-ink sm:text-base">

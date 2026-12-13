@@ -33,11 +33,11 @@
   }
 
   .section-badge-orange {
-    @apply inline-flex items-center gap-2 rounded-full bg-brand-lightOrange px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-orange;
+    @apply inline-flex items-center gap-2 rounded-full bg-brand-lightOrange px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#B85000];
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-orange px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-brand-orangeHover hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand-orange focus:ring-offset-2;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#D96506] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#BE5604] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand-orange focus:ring-offset-2;
   }
 
   .btn-secondary {

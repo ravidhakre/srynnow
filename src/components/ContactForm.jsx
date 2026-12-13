@@ -281,30 +281,37 @@ export default function ContactForm({ initialService = '' }) {
       <div className="pt-1">
         <button type="submit" className="btn-primary w-full py-3.5 text-base">
           <MessageCircle className="h-5 w-5" />
-          <span>Send Enquiry on WhatsApp</span>
+          <span>Continue to WhatsApp Enquiry</span>
         </button>
         <p className="mt-2.5 text-center text-xs text-brand-muted">
-          Clicking submit opens WhatsApp with your enquiry details pre-filled for{' '}
-          <strong className="font-semibold text-brand-navy">+91 7668569852</strong>.
+          This opens WhatsApp with your details pre-filled for{' '}
+          <strong className="font-semibold text-brand-navy">+91 7668569852</strong>. Tap Send in
+          WhatsApp to deliver your message.
         </p>
       </div>
 
       {submittedUrl && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+        <div
+          role="status"
+          className="rounded-xl border border-brand-blue/25 bg-brand-lightBlue/60 p-4 text-sm text-brand-ink"
+        >
           <div className="flex items-start gap-2.5">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-blue" />
             <div>
-              <p className="font-semibold">Your WhatsApp enquiry message is ready!</p>
-              <p className="mt-1 text-xs text-emerald-800">
-                If WhatsApp did not open automatically, click below to continue directly:
+              <p className="font-semibold text-brand-navy">
+                WhatsApp enquiry prepared — please tap Send inside WhatsApp
+              </p>
+              <p className="mt-1 text-xs text-brand-muted leading-relaxed">
+                Your enquiry is not submitted automatically from this page. If WhatsApp did not
+                open in a new tab, use the link below to open your pre-filled message:
               </p>
               <a
                 href={submittedUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1.5 font-semibold text-brand-navy underline hover:text-brand-orange"
+                className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-brand-orange underline hover:text-brand-navy"
               >
-                Open Pre-Filled WhatsApp Message →
+                Open Pre-Filled WhatsApp Message (+91 7668569852) →
               </a>
             </div>
           </div>

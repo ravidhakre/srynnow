@@ -1,5 +1,9 @@
+# Allow OpenAI ChatGPT Search crawler (OAI-SearchBot) to index public pages
+# Note: GPTBot (AI model training) is intentionally kept separate from OAI-SearchBot.
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: *
 Allow: /
 
-# Replace with your live domain before production launch
-Sitemap: https://srynmedia.com/sitemap.xml
+Sitemap: https://www.sryn.online/sitemap.xml

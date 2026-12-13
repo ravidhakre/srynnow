@@ -11,8 +11,11 @@ export const BRAND = {
   whatsappNumber: '917668569852',
   email: 'srynmanagement@gmail.com',
   emailHref: 'mailto:srynmanagement@gmail.com',
+  siteUrl: 'https://www.sryn.online/',
   mapsUrl: 'https://maps.google.com/?q=21/272/1/4-A+Patel+Nagar+Agra+Uttar+Pradesh+282004+India',
-  businessHours: 'Monday – Saturday · 10:00 AM – 7:00 PM IST',
+  serviceArea: 'Agra, Uttar Pradesh & Businesses Across India',
+  canonicalDescription:
+    'SRYN Media is a digital marketing and business growth agency operated by SRYN MANAGEMENT PVT LTD, based in Agra, Uttar Pradesh, India. The agency provides social media management, Meta Ads management, Google Ads management, SEO, website development, landing page development, creative designing and lead generation services for businesses.',
   copyright: '© 2026 SRYN Media. All Rights Reserved.',
 };
 
@@ -558,46 +561,213 @@ export const HOW_WE_WORK_PILLARS = [
   },
 ];
 
+export const AEO_SERVICES_GUIDE = [
+  {
+    id: 'aeo-social-media-management',
+    name: 'Social Media Management',
+    href: '/services/social-media-management',
+    whatItMeans:
+      'Consistent planning, graphic creation, reel editing, caption writing, publishing, and profile care across platforms like Instagram, Facebook, and LinkedIn.',
+    whoNeedsIt:
+      'Small and medium businesses, restaurants, clinics, retail stores, coaching institutes, and local service brands that want an active, professional social presence.',
+    whatSrynProvides:
+      'Monthly content calendars, designed posts, stories, reels, captions, hashtags, profile optimization, engagement support, and reporting depending on the selected package.',
+    howProcessWorks:
+      'We review your business and existing profiles, plan a monthly calendar, design graphics and reels for approval, publish consistently, and share performance reviews.',
+    pricingInfo:
+      'Transparent monthly packages: Starter (₹3,000/month), Growth (₹5,000/month), Professional (₹8,000/month), Business Premium (₹15,000/month), and Enterprise (₹25,000/month). Advertising budget is separate from agency management fees.',
+    whatsappText: 'Hello SRYN Media! I would like details about your Social Media Management packages.',
+  },
+  {
+    id: 'aeo-meta-ads-management',
+    name: 'Meta Ads Management',
+    href: '/services/paid-ads-management#meta-ads',
+    whatItMeans:
+      'Targeted paid advertising across Facebook and Instagram feeds, stories, and reels to reach specific locations, demographics, and customer interests.',
+    whoNeedsIt:
+      'Local Agra businesses and Indian brands aiming to promote offers, build local awareness, and generate WhatsApp messages or lead form enquiries.',
+    whatSrynProvides:
+      'Campaign architecture, audience and city targeting, ad copy, creative assets, WhatsApp or instant lead form setup, and ongoing performance monitoring.',
+    howProcessWorks:
+      'We define your offer and target area, configure tracking and ad sets, launch approved creatives, monitor enquiry quality, and refine targeting.',
+    pricingInfo:
+      'Quoted based on campaign scope and monthly ad objectives. Advertising budget is separate from agency management fees and paid directly to Meta.',
+    whatsappText: 'Hello SRYN Media! I would like a custom quote for Meta Ads Management.',
+  },
+  {
+    id: 'aeo-google-ads-management',
+    name: 'Google Ads Management',
+    href: '/services/paid-ads-management#google-ads',
+    whatItMeans:
+      'Intent-based advertising on Google Search and Display networks so your business appears when potential customers actively search for your services.',
+    whoNeedsIt:
+      'Service providers, clinics, real estate projects, institutes, and B2B/local companies looking to capture high-intent search queries.',
+    whatSrynProvides:
+      'Keyword research, negative keyword filtering, search and call campaign configuration, location targeting, ad copywriting, and landing page alignment.',
+    howProcessWorks:
+      'We research active search terms in your target cities, structure focused ad groups, launch campaigns, and optimize keywords and bids over time.',
+    pricingInfo:
+      'Custom quote tailored to your campaign structure and target locations. Advertising budget is separate from agency management fees and paid directly to Google.',
+    whatsappText: 'Hello SRYN Media! I would like a custom quote for Google Ads Management.',
+  },
+  {
+    id: 'aeo-website-development',
+    name: 'Website Development',
+    href: '/services/website-development',
+    whatItMeans:
+      'Designing and building a fast, mobile-responsive business website that communicates your services clearly and makes contacting you effortless.',
+    whoNeedsIt:
+      'Startups, local businesses in Agra, professionals, clinics, and companies across India that need an authoritative digital storefront beyond social media.',
+    whatSrynProvides:
+      'Responsive multi-page layouts, clean UI aligned with your brand colors, SEO-friendly structure, WhatsApp and call integrations, and static-host deployment readiness.',
+    howProcessWorks:
+      'We map your pages and content goals, design clean layouts, build mobile-first pages, test across mobile and desktop viewports, and prepare launch files.',
+    pricingInfo:
+      'Custom quote based on number of pages, design complexity, and required sections. Request a free consultation for a clear scope and estimate.',
+    whatsappText: 'Hello SRYN Media! I would like a custom quote for Website Development.',
+  },
+  {
+    id: 'aeo-seo-services',
+    name: 'SEO Services',
+    href: '/services/seo-service',
+    whatItMeans:
+      'Search Engine Optimization improves your website structure, page content, and local Google Business visibility so customers discover you organically on Google.',
+    whoNeedsIt:
+      'Businesses wanting long-term organic search visibility in Agra, Uttar Pradesh, or across India without relying solely on paid advertising.',
+    whatSrynProvides:
+      'Technical health audits, clean page titles and meta descriptions, heading and alt-text optimization, internal linking, structured data, and local SEO guidance.',
+    howProcessWorks:
+      'We audit indexing and technical issues, optimize priority service pages, strengthen local signals, and review Search Console performance over time.',
+    pricingInfo:
+      'Custom quote based on website size, competition, and local vs. national SEO scope.',
+    whatsappText: 'Hello SRYN Media! I would like a custom quote for SEO Services.',
+  },
+  {
+    id: 'aeo-lead-generation',
+    name: 'Lead Generation',
+    href: '/services/paid-ads-management#lead-generation',
+    whatItMeans:
+      'Coordinated digital campaigns combining targeted ads, persuasive messaging, and direct WhatsApp or form capture to bring relevant customer enquiries.',
+    whoNeedsIt:
+      'Real estate developers, clinics, coaching centers, service businesses, and B2B firms seeking structured enquiry pipelines.',
+    whatSrynProvides:
+      'Offer positioning, Meta or Google lead campaigns, landing page or WhatsApp enquiry routing, and transparent reporting without unrealistic sales guarantees.',
+    howProcessWorks:
+      'We identify your ideal buyer, match the right ad channel with a friction-free enquiry form or WhatsApp prompt, launch, and refine based on lead feedback.',
+    pricingInfo:
+      'Custom quote based on channels and funnel components. Advertising budget is separate from agency management fees.',
+    whatsappText: 'Hello SRYN Media! I would like a custom quote for Lead Generation services.',
+  },
+  {
+    id: 'aeo-landing-page-development',
+    name: 'Landing Page Development',
+    href: '/services/website-development#landing-pages',
+    whatItMeans:
+      'A focused single-purpose web page engineered for a specific product, offer, or ad campaign to guide visitors toward calling or messaging your business.',
+    whoNeedsIt:
+      'Businesses running Meta Ads or Google Ads that need higher clarity and faster mobile loading than a cluttered general homepage.',
+    whatSrynProvides:
+      'Clear value-proposition hierarchy, responsive mobile-first layout, fast loading assets, trust details, and validated WhatsApp or call CTAs.',
+    howProcessWorks:
+      'We align copy with your ad messaging, build a lightweight responsive layout, verify mobile usability, and connect enquiry actions cleanly.',
+    pricingInfo:
+      'Custom quote based on page sections and integrations required.',
+    whatsappText: 'Hello SRYN Media! I would like a custom quote for Landing Page Development.',
+  },
+  {
+    id: 'aeo-graphic-designing',
+    name: 'Graphic Designing',
+    href: '/services/social-media-management#graphic-design',
+    whatItMeans:
+      'Creating cohesive visual designs—including social media posts, carousels, promotional banners, and story graphics—aligned with your brand identity.',
+    whoNeedsIt:
+      'Businesses whose feeds or promotional materials look inconsistent and want a clean, trustworthy visual standard.',
+    whatSrynProvides:
+      'Custom layouts, clean typography, consistent brand color systems, festive creatives, and ad-ready graphic formats.',
+    howProcessWorks:
+      'We gather your brand assets and messaging, draft creative concepts, incorporate feedback, and deliver crisp web-ready visuals.',
+    pricingInfo:
+      'Included inside our monthly Social Media Management packages (from ₹3,000/month) or available via custom quote for standalone design needs.',
+    whatsappText: 'Hello SRYN Media! I would like to enquire about Creative Graphic Designing.',
+  },
+  {
+    id: 'aeo-content-creation',
+    name: 'Content Creation',
+    href: '/services/social-media-management#content-creation',
+    whatItMeans:
+      'Planning and crafting audience-focused captions, carousel narratives, reel scripts, short-form video edits, and helpful web messaging.',
+    whoNeedsIt:
+      'Business owners who know their trade deeply but lack time to plan, script, and publish consistent digital content every week.',
+    whatSrynProvides:
+      'Monthly topic planning, reel concepts and video editing, clear captions with relevant hashtags, and customer-focused service copy.',
+    howProcessWorks:
+      'We understand your customer questions, map monthly content pillars, draft scripts and copy for your review, and publish consistently.',
+    pricingInfo:
+      'Included in our monthly Social Media Management packages (₹3,000 to ₹25,000/month) or quoted custom for standalone content projects.',
+    whatsappText: 'Hello SRYN Media! I would like to enquire about Content Creation services.',
+  },
+];
+
 export const FAQ_ITEMS = [
   {
-    question: 'What services does SRYN Media provide?',
+    question: 'What does a digital marketing agency do?',
     answer:
-      'SRYN Media (a unit of SRYN MANAGEMENT PVT LTD) provides Social Media Management, Meta Ads Management, Google Ads Management, Website Development, Landing Page Development, Search Engine Optimization (SEO), Lead Generation, Content Creation, Creative Graphic Designing, Digital Branding, and Business Setup with AI.',
+      'A digital marketing agency helps businesses reach customers online, build brand trust, and generate relevant enquiries through coordinated channels. SRYN Media (operated by SRYN MANAGEMENT PVT LTD) handles Social Media Management, Meta Ads, Google Ads, Search Engine Optimization (SEO), Website Development, Landing Pages, Creative Graphic Designing, Content Creation, and Lead Generation.',
   },
   {
-    question: 'Which package is suitable for my business?',
+    question: 'How much does social media management cost in India?',
     answer:
-      'Our Starter (₹3,000/month) and Growth (₹5,000/month) plans are ideal for small businesses building a consistent Facebook and Instagram presence. Professional (₹8,000/month) suits active brands needing more reels and creative design, while Business Premium (₹15,000/month) and Enterprise (₹25,000/month) are built for businesses seeking multi-platform growth including LinkedIn, strategy meetings, and higher content volume.',
+      'Social media management pricing in India varies based on publishing frequency, reel production, platforms covered, and strategy depth. At SRYN Media, transparent monthly Social Media Management packages start at ₹3,000/month (Starter), ₹5,000/month (Growth), ₹8,000/month (Professional), ₹15,000/month (Business Premium), and ₹25,000/month (Enterprise). Advertising budget is separate from agency management fees.',
   },
   {
-    question: 'Is advertising budget included in the package?',
+    question: 'Which social media package is suitable for a small business?',
     answer:
-      'No. The listed Social Media Management package prices cover content creation, planning, design, and account management only. Advertising spend, where applicable, is paid separately by the client directly to the advertising platform.',
+      'Small businesses starting out online typically choose the Starter (₹3,000/month) or Growth (₹5,000/month) package for consistent Facebook and Instagram presence. Growing local brands needing more reels and creative graphics often pick Professional (₹8,000/month), while multi-platform businesses adding LinkedIn and strategy meetings choose Business Premium (₹15,000/month) or Enterprise (₹25,000/month).',
   },
   {
-    question: 'Can I choose custom services?',
+    question: 'What is included in a ₹3,000 monthly social media package?',
     answer:
-      'Yes. In addition to our structured Social Media Management plans, we provide customized quotes for Meta Ads, Google Ads, Website Development, Landing Pages, SEO, Lead Generation, Digital Branding, and AI Business Setup based on your specific requirements.',
+      'SRYN Media’s Starter Social Media Management package (₹3,000/month) includes 8 Social Media Posts, 4 Stories, 2 Reels, Facebook & Instagram Management, Captions & Hashtags, a Monthly Content Calendar, and Profile Optimization. Advertising spend, if any, is separate.',
   },
   {
-    question: 'Do you work with small businesses?',
+    question: 'Is advertising budget included in agency fees?',
     answer:
-      'Yes, supporting small and medium businesses is at the core of what we do. Whether you run a local shop, restaurant, clinic, coaching institute, real estate venture, or retail store, we tailor our digital marketing solutions to match your stage and budget.',
+      'No. Advertising budget is separate from agency management fees. Listed monthly package prices cover content planning, design, reels, and account management only. Any Meta Ads or Google Ads spend is paid separately by the client directly to the advertising platform.',
   },
   {
-    question: 'Can I contact SRYN Media through WhatsApp?',
+    question: 'What is the difference between Meta Ads and Google Ads?',
     answer:
-      'Yes! You can message us directly on WhatsApp at +91 7668569852 using any of the package buttons, the floating WhatsApp icon, or our website contact form, which formats your enquiry automatically.',
+      'Meta Ads (Facebook and Instagram) reach audiences based on location, demographics, and interests while they browse social feeds—making them effective for visual awareness, local offers, and WhatsApp enquiries. Google Ads capture active search intent when people specifically search Google for a product or service they already need. Many businesses combine both.',
   },
   {
-    question: 'How do we get started?',
+    question: 'How can a small business get more online enquiries?',
     answer:
-      'Simply choose a package, send us a WhatsApp message, call +91 7668569852, or submit our Contact form. We will schedule a free consultation to understand your business goals, recommend the right plan, and share a clear onboarding roadmap.',
+      'Consistent online enquiries usually come from combining three basics: a clear, trustworthy online presence (active social profiles, an updated Google Business Profile, and a fast mobile website), targeted visibility (local SEO, Meta Ads, or Google Ads), and friction-free enquiry options such as click-to-call and pre-filled WhatsApp messaging.',
   },
   {
-    question: 'Do you provide website development?',
+    question: 'Why does a business need a website?',
     answer:
-      'Yes. We design and build modern, mobile-responsive business websites and conversion-focused landing pages tailored for fast loading, clean user experience, and easy WhatsApp or form enquiries. Contact us for a custom quote based on your page requirements.',
+      'Unlike social media profiles where platform algorithms control visibility, a website is your permanent digital headquarters. It explains your services clearly, displays verified business contact details, supports Google Search and AI search discoverability, and gives potential customers confidence before calling or messaging.',
+  },
+  {
+    question: 'How much does website development cost?',
+    answer:
+      'Website development pricing depends on the number of pages, custom design scope, landing page requirements, and features needed. Rather than quoting a rigid one-size-fits-all figure, SRYN Media provides a transparent custom quote after understanding your exact business goals.',
+  },
+  {
+    question: 'What is local SEO?',
+    answer:
+      'Local SEO is the practice of optimizing your website, service pages, structured data, and Google Business Profile so nearby customers find your business when searching for services in a specific city or area—such as Agra, Uttar Pradesh—on Google Search and Google Maps.',
+  },
+  {
+    question: 'How can Agra businesses grow online?',
+    answer:
+      'Agra businesses—such as restaurants, clinics, coaching institutes, real estate ventures, retail stores, and local service providers—can grow online by keeping accurate Google Business Profile details, publishing consistent Instagram and Facebook reels/posts, running Agra-targeted Meta or Google Ads, and offering a fast mobile website with instant WhatsApp enquiry buttons.',
+  },
+  {
+    question: 'Does SRYN Media provide services across India?',
+    answer:
+      'Yes. While SRYN Media (SRYN MANAGEMENT PVT LTD) is headquartered at 21/272/1/4-A Patel Nagar, Agra, Uttar Pradesh - 282004, we serve local businesses in Agra as well as small and medium businesses across India through seamless remote onboarding, WhatsApp (+91 7668569852), phone, and email (srynmanagement@gmail.com).',
   },
 ];
 
@@ -655,6 +825,23 @@ export const CORE_SERVICE_PAGES = {
       { title: 'Design & Reel Production', desc: 'Create polished graphics, write captions, and edit video reels.' },
       { title: 'Publishing & Reporting', desc: 'Post on schedule, engage with your community, and share clear insights.' },
     ],
+    faqs: [
+      {
+        question: 'What is included in the ₹3,000/month Starter social media package?',
+        answer:
+          'The Starter package includes 8 Social Media Posts, 4 Stories, 2 Reels, Facebook & Instagram Management, Captions & Hashtags, a Monthly Content Calendar, and Profile Optimization.',
+      },
+      {
+        question: 'Do your social media packages cover LinkedIn as well?',
+        answer:
+          'Starter, Growth, and Professional packages cover Facebook and Instagram. Business Premium (₹15,000/month) and Enterprise (₹25,000/month) cover Facebook, Instagram, and LinkedIn.',
+      },
+      {
+        question: 'Is ad spend included in monthly social media packages?',
+        answer:
+          'No. Advertising budget is separate from agency management fees and is paid directly to Meta or LinkedIn if you choose to run paid promotions.',
+      },
+    ],
   },
   'paid-ads-management': {
     slug: 'paid-ads-management',
@@ -711,6 +898,23 @@ export const CORE_SERVICE_PAGES = {
       { title: 'Creative & Campaign Launch', desc: 'Publish structured ad sets with crisp visuals and clear copy.' },
       { title: 'Monitoring & Optimization', desc: 'Track performance, refine targeting, and share transparent updates.' },
     ],
+    faqs: [
+      {
+        question: 'Should my business start with Meta Ads or Google Ads?',
+        answer:
+          'Meta Ads work well for visual discovery, local offers, and WhatsApp conversations across Facebook and Instagram, whereas Google Ads capture people actively searching for a specific service. During consultation we help you pick the right starting channel for your budget.',
+      },
+      {
+        question: 'How is advertising budget billed for Meta Ads and Google Ads?',
+        answer:
+          'Advertising budget is separate from agency management fees. Your ad spend is billed directly by Meta or Google inside your own ad account for full transparency.',
+      },
+      {
+        question: 'Do you guarantee a fixed number of leads or sales?',
+        answer:
+          'No. Because campaign performance depends on market demand, pricing, competition, and response speed, we focus on disciplined targeting, clear creatives, and transparent reporting rather than unrealistic guarantees.',
+      },
+    ],
   },
   'seo-service': {
     slug: 'seo-service',
@@ -764,6 +968,23 @@ export const CORE_SERVICE_PAGES = {
       { title: 'On-Page Implementation', desc: 'Refine titles, metadata, headings, and page structure.' },
       { title: 'Local & Content Optimization', desc: 'Strengthen local business profiles and relevant service content.' },
       { title: 'Ongoing Monitoring', desc: 'Track search visibility trends and refine priorities monthly.' },
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between local SEO and general SEO?',
+        answer:
+          'Local SEO focuses on visibility in city-specific searches (such as Agra, Uttar Pradesh) and Google Maps/Business Profile, while broader SEO optimizes your website for regional or pan-India search queries.',
+      },
+      {
+        question: 'How long does SEO typically take to show progress?',
+        answer:
+          'Technical cleanup and local profile improvements can be implemented quickly, while organic ranking growth compounds gradually over several months depending on website health and competition.',
+      },
+      {
+        question: 'How is SEO priced at SRYN Media?',
+        answer:
+          'SEO pricing is provided as a custom quote after inspecting your current website, target locations, and service priorities.',
+      },
     ],
   },
   'website-development': {
@@ -819,6 +1040,23 @@ export const CORE_SERVICE_PAGES = {
       { title: 'Responsive Development', desc: 'Build fast, accessible, mobile-first pages with clean code.' },
       { title: 'Testing & Deployment Ready', desc: 'Verify mobile layouts, links, SEO metadata, and launch readiness.' },
     ],
+    faqs: [
+      {
+        question: 'What type of websites does SRYN Media build?',
+        answer:
+          'We build clean, fast, mobile-responsive corporate websites, small business websites, and focused campaign landing pages ready for static hosting such as Vercel, Hostinger, or GoDaddy.',
+      },
+      {
+        question: 'When should I choose a landing page instead of a full website?',
+        answer:
+          'A dedicated landing page is ideal when running Meta Ads or Google Ads for a single service or offer, while a multi-page website establishes broader credibility and SEO presence for your entire business.',
+      },
+      {
+        question: 'How much does website development cost?',
+        answer:
+          'Website development is quoted custom based on your page count, content requirements, and design scope. Contact us on WhatsApp (+91 7668569852) for a transparent estimate.',
+      },
+    ],
   },
   'business-setup-with-ai': {
     slug: 'business-setup-with-ai',
@@ -872,6 +1110,18 @@ export const CORE_SERVICE_PAGES = {
       { title: 'Tool & Workflow Design', desc: 'Select practical tools suited to your budget and team comfort.' },
       { title: 'Setup & Integration', desc: 'Configure WhatsApp flows, forms, tracking sheets, or CRM stages.' },
       { title: 'Team Walkthrough', desc: 'Test end-to-end flows and train your team on day-to-day usage.' },
+    ],
+    faqs: [
+      {
+        question: 'Who benefits most from Business Setup with AI?',
+        answer:
+          'Small and medium businesses receiving enquiries across WhatsApp, phone calls, and website forms that want faster greetings, organized lead tracking, and simpler follow-up workflows.',
+      },
+      {
+        question: 'Do we need expensive enterprise software to get started?',
+        answer:
+          'No. We recommend practical, budget-appropriate tools tailored to your current team size and daily enquiry volume.',
+      },
     ],
   },
 };

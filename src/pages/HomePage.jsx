@@ -7,10 +7,11 @@ import {
   Phone,
   Mail,
   MessageCircle,
-  Clock,
   Info,
   Sparkles,
   ExternalLink,
+  Globe,
+  Building2,
 } from 'lucide-react';
 import HeroSlider from '../components/HeroSlider';
 import PricingSection from '../components/PricingSection';
@@ -21,6 +22,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import {
   BRAND,
   ALL_SERVICES,
+  AEO_SERVICES_GUIDE,
   CUSTOM_QUOTE_SERVICES,
   WHY_CHOOSE_ITEMS,
   WORK_PROCESS_STEPS,
@@ -31,9 +33,9 @@ import {
 
 export default function HomePage() {
   usePageMeta({
-    title: 'SRYN Media | Digital Marketing & Business Growth Agency in Agra',
+    title: 'SRYN Media | Digital Marketing Agency in Agra, India',
     description:
-      'SRYN Media (SRYN MANAGEMENT PVT LTD) provides Social Media Management starting at ₹3,000/month, Meta & Google Ads, SEO, Website Development, Digital Branding, and AI Business Setup.',
+      'SRYN Media helps businesses grow online with social media management, Meta Ads, Google Ads, SEO, website development and lead generation services.',
     path: '/',
   });
 
@@ -41,6 +43,41 @@ export default function HomePage() {
     <div className="bg-white">
       {/* 1. HERO SECTION — EXACTLY THREE SLIDERS */}
       <HeroSlider />
+
+      {/* QUICK CLARITY STRIP: WHAT WE DO, WHO WE SERVE, WHERE WE OPERATE */}
+      <section aria-label="Agency overview" className="border-b border-slate-100 bg-brand-lightBlue/45 py-6">
+        <div className="container-agency">
+          <div className="grid grid-cols-1 gap-4 text-sm md:grid-cols-3">
+            <div className="flex items-start gap-3 rounded-xl bg-white px-4 py-3.5 shadow-sm border border-slate-100">
+              <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-orange" />
+              <div>
+                <p className="font-bold text-brand-navy">Digital Marketing Agency in Agra</p>
+                <p className="mt-0.5 text-xs text-brand-muted">
+                  Operated by {BRAND.legalName} — serving local businesses in Agra and clients across India.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3 rounded-xl bg-white px-4 py-3.5 shadow-sm border border-slate-100">
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-blue" />
+              <div>
+                <p className="font-bold text-brand-navy">Who We Serve</p>
+                <p className="mt-0.5 text-xs text-brand-muted">
+                  Small &amp; medium businesses, restaurants, clinics, real estate, coaching institutes, retail &amp; service brands.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3 rounded-xl bg-white px-4 py-3.5 shadow-sm border border-slate-100">
+              <Globe className="mt-0.5 h-5 w-5 shrink-0 text-brand-orange" />
+              <div>
+                <p className="font-bold text-brand-navy">Transparent Packages &amp; Custom Quotes</p>
+                <p className="mt-0.5 text-xs text-brand-muted">
+                  Social media management from ₹3,000/month plus tailored quotes for Meta Ads, Google Ads, SEO &amp; websites.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* 2. ABOUT SRYN MEDIA */}
       <section id="about" className="section-padding bg-white">
@@ -51,8 +88,11 @@ export default function HomePage() {
               <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-brand-lightBlue/40 p-2 shadow-card">
                 <img
                   src="/images/about-agency-team.jpg"
-                  alt="SRYN Media digital marketing specialists collaborating on client brand strategy"
+                  alt="SRYN Media digital marketing agency team in Agra collaborating on client strategy"
+                  width={1000}
+                  height={750}
                   loading="lazy"
+                  decoding="async"
                   className="aspect-[4/3] w-full rounded-2xl object-cover"
                 />
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-brand-lightBlue/70 px-4 py-3 text-xs sm:text-sm">
@@ -72,19 +112,24 @@ export default function HomePage() {
             <div className="lg:col-span-6">
               <span className="section-badge">About SRYN Media</span>
               <h2 className="mt-3 text-3xl font-extrabold text-brand-navy sm:text-4xl leading-tight">
-                Practical Digital Marketing Built for Growing Businesses.
+                Digital Marketing Agency in Agra Helping Businesses Grow Across India.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-brand-muted">
-                <strong className="font-semibold text-brand-navy">{BRAND.name}</strong>, operated by{' '}
-                <strong className="font-semibold text-brand-navy">{BRAND.legalName}</strong>, is a
-                digital marketing and business growth agency focused on helping small and medium
-                businesses establish a trustworthy, active, and compelling online presence.
+                {BRAND.canonicalDescription}
               </p>
               <p className="mt-3.5 text-base leading-relaxed text-brand-muted">
-                Today&apos;s customers discover, compare, and message brands online before ever
-                stepping inside a store or making a phone call. We combine creative visual content,
-                disciplined advertising, clean websites, and clear strategy to improve your brand
-                visibility and encourage relevant customer enquiries.
+                Headquartered at <strong className="font-semibold text-brand-navy">{BRAND.fullAddress}</strong>,
+                we serve local Agra businesses and small-to-medium enterprises across India—including
+                restaurants, clinics, real estate ventures, coaching institutes, retail stores, and
+                service brands. Reach us anytime via phone or WhatsApp at{' '}
+                <a href={BRAND.phoneHref} className="font-semibold text-brand-blue hover:underline">
+                  {BRAND.phoneDisplay}
+                </a>{' '}
+                or email{' '}
+                <a href={BRAND.emailHref} className="font-semibold text-brand-blue hover:underline">
+                  {BRAND.email}
+                </a>
+                .
               </p>
 
               <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
@@ -159,8 +204,11 @@ export default function HomePage() {
                 <div className="relative h-44 w-full overflow-hidden bg-brand-lightBlue">
                   <img
                     src={service.image}
-                    alt={`${service.title} by SRYN Media`}
+                    alt={`${service.title} services by SRYN Media in Agra, India`}
+                    width={1000}
+                    height={562}
                     loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/55 via-brand-navy/10 to-transparent" />
@@ -186,15 +234,82 @@ export default function HomePage() {
                   <div className="mt-5 border-t border-slate-100 pt-4">
                     <Link
                       to={service.href}
-                      className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-blue transition-colors hover:text-brand-orange"
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-blue transition-colors hover:text-[#B85000]"
                     >
-                      <span>Learn More</span>
+                      <span>Explore {service.title}</span>
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </div>
                 </div>
               </article>
             ))}
+          </div>
+          {/* Detailed AEO Service Reference Guide (9 Core Services in Crawlable HTML) */}
+          <div className="mt-14 rounded-3xl border border-slate-200 bg-white p-6 shadow-soft sm:p-8">
+            <div className="max-w-3xl">
+              <span className="section-badge-orange">SRYN Media Services — Detailed Guide</span>
+              <h3 className="mt-2.5 text-2xl font-extrabold text-brand-navy">
+                What Each Service Includes, Who Needs It &amp; How We Deliver
+              </h3>
+              <p className="mt-2 text-sm text-brand-muted">
+                Expand any service below to review exact deliverables, target business fit, workflow,
+                pricing or custom quote details, and direct WhatsApp enquiry links.
+              </p>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3">
+              {AEO_SERVICES_GUIDE.map((item, idx) => (
+                <details
+                  key={item.id}
+                  id={item.id}
+                  open={idx === 0}
+                  className="group rounded-2xl border border-slate-200/90 bg-brand-lightBlue/20 p-4 transition-all open:border-brand-blue/35 open:bg-white open:shadow-soft"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-extrabold text-brand-navy [&::-webkit-details-marker]:hidden">
+                    <span>{item.name}</span>
+                    <span className="text-xs font-bold text-brand-blue group-open:text-[#B85000]">
+                      Details
+                    </span>
+                  </summary>
+                  <div className="mt-3 space-y-2.5 border-t border-slate-100 pt-3 text-xs leading-relaxed text-brand-muted">
+                    <p>
+                      <strong className="text-brand-navy">What it means:</strong> {item.whatItMeans}
+                    </p>
+                    <p>
+                      <strong className="text-brand-navy">Who needs it:</strong> {item.whoNeedsIt}
+                    </p>
+                    <p>
+                      <strong className="text-brand-navy">What SRYN provides:</strong>{' '}
+                      {item.whatSrynProvides}
+                    </p>
+                    <p>
+                      <strong className="text-brand-navy">How it works:</strong>{' '}
+                      {item.howProcessWorks}
+                    </p>
+                    <p>
+                      <strong className="text-brand-navy">Pricing:</strong> {item.pricingInfo}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-3 pt-1.5">
+                      <a
+                        href={getWhatsAppUrl(item.whatsappText)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg bg-[#D96506] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#BE5604]"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" />
+                        WhatsApp Enquiry
+                      </a>
+                      <Link
+                        to={item.href}
+                        className="text-xs font-bold text-brand-blue hover:text-[#B85000]"
+                      >
+                        Full {item.name} Page →
+                      </Link>
+                    </div>
+                  </div>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -247,7 +362,7 @@ export default function HomePage() {
                       href={quoteHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-orange px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-brand-orangeHover"
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#D96506] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#BE5604]"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>Get a Custom Quote</span>
@@ -364,7 +479,7 @@ export default function HomePage() {
 
           {/* Transparent Concept Disclaimer */}
           <div className="mx-auto mt-6 max-w-2xl rounded-xl border border-brand-orange/25 bg-white px-4 py-3 text-center text-xs font-medium text-brand-ink shadow-sm sm:text-sm">
-            <span className="inline-flex items-center gap-1.5 font-bold text-brand-orange">
+            <span className="inline-flex items-center gap-1.5 font-bold text-[#B85000]">
               <Info className="h-4 w-4 shrink-0" />
               Sample Creative Concepts:
             </span>{' '}
@@ -382,14 +497,17 @@ export default function HomePage() {
                   <img
                     src={concept.image}
                     alt={concept.imageAlt}
+                    width={1000}
+                    height={750}
                     loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute left-3.5 top-3.5 flex flex-wrap gap-2">
                     <span className="rounded-full bg-brand-navy px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm">
                       {concept.industry}
                     </span>
-                    <span className="rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-orange shadow-sm">
+                    <span className="rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#B85000] shadow-sm">
                       Sample Creative Concept
                     </span>
                   </div>
@@ -603,13 +721,13 @@ export default function HomePage() {
 
                   <div className="flex items-center gap-3.5 rounded-xl bg-white p-4 shadow-sm">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-lightOrange text-brand-orange">
-                      <Clock className="h-5 w-5" />
+                      <Globe className="h-5 w-5" />
                     </div>
                     <div>
                       <p className="text-xs font-bold uppercase tracking-wider text-brand-navy">
-                        Working Hours
+                        Service Coverage
                       </p>
-                      <p className="mt-0.5 text-sm text-brand-muted">{BRAND.businessHours}</p>
+                      <p className="mt-0.5 text-sm text-brand-muted">{BRAND.serviceArea}</p>
                     </div>
                   </div>
                 </div>

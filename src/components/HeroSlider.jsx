@@ -60,7 +60,11 @@ export default function HeroSlider() {
               <img
                 src={slide.image}
                 alt={slide.imageAlt}
+                width={1344}
+                height={756}
                 loading={index === 0 ? 'eager' : 'lazy'}
+                fetchPriority={index === 0 ? 'high' : 'auto'}
+                decoding="async"
                 className={`absolute inset-0 h-full w-full object-cover object-center transition-transform duration-[6000ms] ease-out ${
                   isActive ? 'scale-105' : 'scale-100'
                 }`}
@@ -102,6 +106,7 @@ export default function HeroSlider() {
                     <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
                       <Link
                         to={slide.primaryCta.to}
+                        tabIndex={isActive ? 0 : -1}
                         onClick={(e) => handleCtaClick(e, slide.primaryCta.to)}
                         className="btn-primary px-7 py-4 text-sm sm:text-base"
                       >
@@ -110,6 +115,7 @@ export default function HeroSlider() {
                       </Link>
                       <Link
                         to={slide.secondaryCta.to}
+                        tabIndex={isActive ? 0 : -1}
                         onClick={(e) => handleCtaClick(e, slide.secondaryCta.to)}
                         className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/40 bg-white/10 px-7 py-4 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:border-white hover:bg-white hover:text-brand-navy sm:text-base"
                       >
@@ -124,30 +130,10 @@ export default function HeroSlider() {
         })}
       </div>
 
-      {/* Previous & Next Arrows */}
-      <div className="pointer-events-none absolute inset-x-0 top-1/2 z-20 hidden -translate-y-1/2 justify-between px-4 md:flex lg:px-8">
-        <button
-          type="button"
-          onClick={goToPrev}
-          aria-label="Previous slide"
-          className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#0A2242]/50 text-white backdrop-blur-sm transition-all hover:border-brand-orange hover:bg-brand-orange focus:outline-none focus:ring-2 focus:ring-white"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-        <button
-          type="button"
-          onClick={goToNext}
-          aria-label="Next slide"
-          className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#0A2242]/50 text-white backdrop-blur-sm transition-all hover:border-brand-orange hover:bg-brand-orange focus:outline-none focus:ring-2 focus:ring-white"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
-      </div>
-
-      {/* Bottom Controls: 3 Pagination Dots + Mobile Arrows */}
+      {/* Bottom Controls: 3 Pagination Dots + Previous/Next Arrows (Zero Headline Overlap) */}
       <div className="absolute inset-x-0 bottom-6 z-20">
-        <div className="container-agency flex items-center justify-between">
-          <div className="flex items-center gap-2.5" role="tablist" aria-label="Hero slides">
+        <div className="container-agency flex items-center justify-between gap-4">
+          <div className="flex items-center gap-1" role="tablist" aria-label="Hero slides">
             {HERO_SLIDES.map((slide, idx) => {
               const active = idx === activeIndex;
               return (
@@ -158,32 +144,39 @@ export default function HeroSlider() {
                   aria-selected={active}
                   aria-label={`Go to slide ${idx + 1}: ${slide.badge}`}
                   onClick={() => setActiveIndex(idx)}
-                  className={`h-2.5 rounded-full transition-all duration-300 ${
-                    active
-                      ? 'w-10 bg-brand-orange'
-                      : 'w-2.5 bg-white/50 hover:bg-white/80'
-                  }`}
-                />
+                  className="flex h-8 min-w-[28px] items-center justify-center px-1 focus:outline-none focus:ring-2 focus:ring-white rounded-full"
+                >
+                  <span
+                    className={`block h-2.5 rounded-full transition-all duration-300 ${
+                      active
+                        ? 'w-9 bg-brand-orange'
+                        : 'w-2.5 bg-white/60 hover:bg-white/90'
+                    }`}
+                  />
+                </button>
               );
             })}
           </div>
 
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-2.5">
+            <span className="hidden text-xs font-semibold tracking-wider text-white/80 sm:inline">
+              0{activeIndex + 1} / 0{totalSlides}
+            </span>
             <button
               type="button"
               onClick={goToPrev}
               aria-label="Previous slide"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-[#0A2242]/60 text-white"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-[#0A2242]/60 text-white backdrop-blur-sm transition-all hover:border-brand-orange hover:bg-brand-orange focus:outline-none focus:ring-2 focus:ring-white"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronLeft className="h-5 w-5" />
             </button>
             <button
               type="button"
               onClick={goToNext}
               aria-label="Next slide"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-[#0A2242]/60 text-white"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-[#0A2242]/60 text-white backdrop-blur-sm transition-all hover:border-brand-orange hover:bg-brand-orange focus:outline-none focus:ring-2 focus:ring-white"
             >
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight className="h-5 w-5" />
             </button>
           </div>
         </div>

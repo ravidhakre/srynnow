@@ -3,49 +3,62 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SRYN Media | Digital Marketing &amp; Business Growth Agency in Agra</title>
+    <title>SRYN Media | Digital Marketing Agency in Agra, India</title>
     <meta
       name="description"
-      content="SRYN Media (SRYN MANAGEMENT PVT LTD) offers social media management, Meta &amp; Google Ads, SEO, website development, and AI business setup to help brands build a strong online presence."
+      content="SRYN Media helps businesses grow online with social media management, Meta Ads, Google Ads, SEO, website development and lead generation services."
     />
-    <meta
-      name="keywords"
-      content="SRYN Media, SRYN MANAGEMENT PVT LTD, digital marketing agency Agra, social media management packages, Meta Ads, Google Ads, SEO services, website development, AI business setup"
-    />
+    <meta name="robots" content="index, follow" />
     <meta name="author" content="SRYN MANAGEMENT PVT LTD" />
     <meta name="theme-color" content="#123B72" />
 
-    <!-- Canonical URL placeholder: update to your final production domain -->
-    <link rel="canonical" href="https://srynmedia.com/" />
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.sryn.online/" />
 
-    <!-- Favicon -->
+    <!-- Favicon & Web Manifest -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Preload LCP Hero Image -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero-digital-marketing.jpg"
+      fetchpriority="high"
+    />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="SRYN Media" />
     <meta
       property="og:title"
-      content="SRYN Media | Digital Marketing &amp; Business Growth Agency"
+      content="SRYN Media | Digital Marketing Agency in Agra, India"
     />
     <meta
       property="og:description"
-      content="Smart digital marketing solutions including Social Media Management, Meta &amp; Google Ads, SEO, Website Development, and AI Business Setup."
+      content="SRYN Media helps businesses grow online with social media management, Meta Ads, Google Ads, SEO, website development and lead generation services."
     />
-    <meta property="og:url" content="https://srynmedia.com/" />
-    <meta property="og:image" content="/images/hero-digital-marketing.jpg" />
+    <meta property="og:url" content="https://www.sryn.online/" />
+    <meta property="og:image" content="https://www.sryn.online/images/hero-digital-marketing.jpg" />
+    <meta property="og:image:width" content="1344" />
+    <meta property="og:image:height" content="756" />
+    <meta
+      property="og:image:alt"
+      content="SRYN Media digital marketing agency team in Agra, India"
+    />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="SRYN Media | Digital Marketing &amp; Business Growth Agency"
+      content="SRYN Media | Digital Marketing Agency in Agra, India"
     />
     <meta
       name="twitter:description"
-      content="Smart digital marketing solutions for growing businesses by SRYN MANAGEMENT PVT LTD."
+      content="SRYN Media helps businesses grow online with social media management, Meta Ads, Google Ads, SEO, website development and lead generation services."
     />
-    <meta name="twitter:image" content="/images/hero-digital-marketing.jpg" />
+    <meta name="twitter:image" content="https://www.sryn.online/images/hero-digital-marketing.jpg" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -55,33 +68,86 @@
       rel="stylesheet"
     />
 
-    <!-- Local Business Structured Data (JSON-LD) -->
+    <!-- Organization, LocalBusiness (ProfessionalService) & WebSite Structured Data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "SRYN Media",
-        "legalName": "SRYN MANAGEMENT PVT LTD",
-        "description": "Digital marketing and business growth agency offering social media management, paid advertising, SEO, website development, creative design, and AI business setup.",
-        "url": "https://srynmedia.com/",
-        "telephone": "+91-7668569852",
-        "email": "srynmanagement@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "21/272/1/4-A Patel Nagar",
-          "addressLocality": "Agra",
-          "addressRegion": "Uttar Pradesh",
-          "postalCode": "282004",
-          "addressCountry": "IN"
-        },
-        "areaServed": "IN",
-        "priceRange": "₹3,000 - ₹25,000+ / Month"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.sryn.online/#organization",
+            "name": "SRYN Media",
+            "legalName": "SRYN MANAGEMENT PVT LTD",
+            "url": "https://www.sryn.online/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.sryn.online/logo.svg"
+            },
+            "telephone": "+91-7668569852",
+            "email": "srynmanagement@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "21/272/1/4-A Patel Nagar",
+              "addressLocality": "Agra",
+              "addressRegion": "Uttar Pradesh",
+              "postalCode": "282004",
+              "addressCountry": "IN"
+            }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://www.sryn.online/#localbusiness",
+            "name": "SRYN Media",
+            "legalName": "SRYN MANAGEMENT PVT LTD",
+            "description": "Digital marketing agency in Agra, Uttar Pradesh serving businesses across India with social media management, Meta Ads, Google Ads, SEO, website development, and lead generation services.",
+            "url": "https://www.sryn.online/",
+            "image": "https://www.sryn.online/images/hero-digital-marketing.jpg",
+            "logo": "https://www.sryn.online/logo.svg",
+            "telephone": "+91-7668569852",
+            "email": "srynmanagement@gmail.com",
+            "priceRange": "₹3,000 - ₹25,000 / Month",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "21/272/1/4-A Patel Nagar",
+              "addressLocality": "Agra",
+              "addressRegion": "Uttar Pradesh",
+              "postalCode": "282004",
+              "addressCountry": "IN"
+            },
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Agra"
+              },
+              {
+                "@type": "State",
+                "name": "Uttar Pradesh"
+              },
+              {
+                "@type": "Country",
+                "name": "India"
+              }
+            ],
+            "parentOrganization": {
+              "@id": "https://www.sryn.online/#organization"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.sryn.online/#website",
+            "url": "https://www.sryn.online/",
+            "name": "SRYN Media",
+            "publisher": {
+              "@id": "https://www.sryn.online/#organization"
+            }
+          }
+        ]
       }
     </script>
 
     <!--
       =======================================================================
-      GOOGLE ANALYTICS (GA4) INTEGRATION PLACEHOLDER
+      GOOGLE ANALYTICS (GA4) INTEGRATION PLACEHOLDER — OWNER ACTION REQUIRED
       Uncomment and replace YOUR_GA4_MEASUREMENT_ID once your GA4 property is ready.
       =======================================================================
       <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA4_MEASUREMENT_ID"></script>
@@ -95,7 +161,7 @@
 
     <!--
       =======================================================================
-      META PIXEL INTEGRATION PLACEHOLDER
+      META PIXEL INTEGRATION PLACEHOLDER — OWNER ACTION REQUIRED
       Uncomment and replace YOUR_META_PIXEL_ID once your Meta Business Pixel is ready.
       =======================================================================
       <script>

@@ -1,0 +1,17 @@
+{
+  "name": "SRYN Media — Digital Marketing Agency",
+  "short_name": "SRYN Media",
+  "description": "Digital marketing, social media management, Meta & Google Ads, SEO, and website development agency in Agra, India by SRYN MANAGEMENT PVT LTD.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#123B72",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

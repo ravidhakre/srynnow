@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#123B72" />
+  <path d="M18 40L28 20H37L27 40H18Z" fill="#2468A8" />
+  <path d="M28 44L38 20H47L37 44H28Z" fill="#FFFFFF" />
+  <circle cx="45" cy="18" r="5" fill="#F58220" />
+  <text x="78" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" fill="#123B72">SRYN</text>
+  <text x="155" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" fill="#F58220">Media</text>
+</svg>

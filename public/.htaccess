@@ -1,8 +1,17 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+
+  # Enforce HTTPS and preferred www.sryn.online canonical domain
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^sryn\.online$ [NC]
+  RewriteRule ^(.*)$ https://www.sryn.online/$1 [R=301,L]
+
+  # Canonicalize legacy terms route
+  RewriteRule ^terms-and-conditions/?$ /terms [R=301,L]
+
+  # Rewrite only valid SPA routes to index.html; unknown URLs return HTTP 404
+  RewriteRule ^(about|contact|privacy-policy|terms|services/(social-media-management|paid-ads-management|seo-service|website-development|business-setup-with-ai))/?$ /index.html [L]
 </IfModule>
+
+ErrorDocument 404 /404.html

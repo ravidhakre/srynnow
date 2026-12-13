@@ -1,8 +1,8 @@
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { MapPin, Phone, Mail, Clock, MessageCircle, ExternalLink } from 'lucide-react';
+import { MapPin, Phone, Mail, Globe, MessageCircle, ExternalLink } from 'lucide-react';
 import ContactForm from '../components/ContactForm';
-import { usePageMeta } from '../hooks/usePageMeta';
+import { usePageMeta, SITE_ORIGIN } from '../hooks/usePageMeta';
 import { BRAND, getWhatsAppUrl } from '../data/siteData';
 
 export default function ContactPage() {
@@ -10,11 +10,26 @@ export default function ContactPage() {
   const intent = searchParams.get('intent') || '';
   const serviceParam = searchParams.get('service') || '';
 
+  const defaultServiceFromIntent =
+    intent === 'free-consultation' || intent === 'free-audit'
+      ? 'Free Digital Marketing Consultation'
+      : '';
+
+  const initialService = serviceParam || defaultServiceFromIntent;
+
   usePageMeta({
-    title: 'Contact SRYN Media | Digital Marketing Agency in Agra',
+    title: 'Contact SRYN Media | Digital Marketing Agency in Agra, India',
     description:
-      'Contact SRYN Media (SRYN MANAGEMENT PVT LTD) at 21/272/1/4-A Patel Nagar, Agra 282004. Call +91 7668569852, email srynmanagement@gmail.com, or chat on WhatsApp.',
+      'Contact SRYN Media (SRYN MANAGEMENT PVT LTD) in Patel Nagar, Agra 282004. Call +91 7668569852, email srynmanagement@gmail.com, or send a WhatsApp enquiry.',
     path: '/contact',
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+        { '@type': 'ListItem', position: 2, name: 'Contact', item: `${SITE_ORIGIN}/contact` },
+      ],
+    },
   });
 
   const headingByIntent = {
@@ -59,7 +74,7 @@ export default function ContactPage() {
                   Complete the required fields below. Submitting will validate your entry and open
                   WhatsApp with your full enquiry ready to send.
                 </p>
-                <ContactForm initialService={serviceParam} />
+                <ContactForm initialService={initialService} />
               </div>
             </div>
 
@@ -72,6 +87,9 @@ export default function ContactPage() {
                   </p>
                   <h2 className="mt-1 text-2xl font-extrabold text-brand-navy">{BRAND.name}</h2>
                   <p className="text-sm font-semibold text-brand-muted">{BRAND.legalName}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-brand-muted">
+                    {BRAND.canonicalDescription}
+                  </p>
                 </div>
 
                 <a
@@ -149,8 +167,8 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-center gap-3 rounded-xl bg-white/80 px-4 py-3 text-xs text-brand-muted">
-                  <Clock className="h-4 w-4 shrink-0 text-brand-blue" />
-                  <span>{BRAND.businessHours}</span>
+                  <Globe className="h-4 w-4 shrink-0 text-brand-blue" />
+                  <span>{BRAND.serviceArea}</span>
                 </div>
               </div>
             </div>

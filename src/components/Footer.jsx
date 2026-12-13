@@ -6,22 +6,12 @@ import {
   Mail,
   MessageCircle,
   ArrowUpRight,
-  Facebook,
-  Instagram,
-  Linkedin,
-  Youtube,
+  Globe,
 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { BRAND, SERVICE_DROPDOWN_ITEMS, PRICING_PACKAGES, getWhatsAppUrl } from '../data/siteData';
 
 export default function Footer() {
-  const socialLinks = [
-    { name: 'Facebook', icon: Facebook, href: getWhatsAppUrl('Hello SRYN Media! Please share your official Facebook page link.') },
-    { name: 'Instagram', icon: Instagram, href: getWhatsAppUrl('Hello SRYN Media! Please share your official Instagram profile link.') },
-    { name: 'LinkedIn', icon: Linkedin, href: getWhatsAppUrl('Hello SRYN Media! Please share your official LinkedIn company page link.') },
-    { name: 'YouTube', icon: Youtube, href: getWhatsAppUrl('Hello SRYN Media! Please share your official YouTube channel link.') },
-  ];
-
   return (
     <footer className="border-t border-slate-200 bg-white">
       {/* Subtle Top Pre-Footer CTA Band */}
@@ -34,8 +24,9 @@ export default function Footer() {
                 Ready to Build a Stronger Online Presence?
               </h2>
               <p className="mt-2 text-sm text-brand-muted sm:text-base">
-                Speak directly with our Agra team to discuss social media packages, paid advertising,
-                website development, or a customized digital strategy for your business.
+                Speak directly with our Agra digital marketing team to discuss Social Media
+                Management packages, Meta &amp; Google Ads, SEO, or Website Development for your
+                business in Agra or anywhere in India.
               </p>
             </div>
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
@@ -62,36 +53,43 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Column 1: Brand Info */}
           <div className="lg:col-span-4 space-y-4">
-            <Link to="/" aria-label="SRYN Media Home">
+            <Link to="/" title="SRYN Media Home">
               <BrandLogo showSubtext />
             </Link>
             <p className="text-sm leading-relaxed text-brand-muted max-w-sm">
-              SRYN Media is a digital marketing and business growth agency under{' '}
-              <strong className="font-semibold text-brand-navy">{BRAND.legalName}</strong>,
-              helping small and medium businesses strengthen brand visibility, engage customers,
-              and generate meaningful enquiries online.
+              {BRAND.canonicalDescription}
             </p>
             <div className="pt-1">
               <p className="text-xs font-semibold uppercase tracking-wider text-brand-navy mb-2.5">
-                Connect With Us
+                Direct Channels
               </p>
-              <div className="flex items-center gap-2.5">
-                {socialLinks.map((social) => {
-                  const Icon = social.icon;
-                  return (
-                    <a
-                      key={social.name}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`SRYN Media on ${social.name}`}
-                      title={`Connect with SRYN Media (${social.name})`}
-                      className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-brand-navy transition-all hover:border-brand-orange hover:bg-brand-lightOrange hover:text-brand-orange"
-                    >
-                      <Icon className="h-4 w-4" />
-                    </a>
-                  );
-                })}
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={getWhatsAppUrl('Hello SRYN Media! I would like to connect regarding your digital marketing services.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat with SRYN Media on WhatsApp"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs font-semibold text-emerald-900 transition-colors hover:bg-[#25D366] hover:text-white"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  WhatsApp
+                </a>
+                <a
+                  href={BRAND.phoneHref}
+                  aria-label={`Call SRYN Media at ${BRAND.phoneDisplay}`}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-brand-navy transition-colors hover:border-brand-blue hover:bg-brand-lightBlue"
+                >
+                  <Phone className="h-3.5 w-3.5 text-brand-blue" />
+                  Call
+                </a>
+                <a
+                  href={BRAND.emailHref}
+                  aria-label={`Email SRYN Media at ${BRAND.email}`}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-brand-navy transition-colors hover:border-brand-orange hover:bg-brand-lightOrange"
+                >
+                  <Mail className="h-3.5 w-3.5 text-brand-orange" />
+                  Email
+                </a>
               </div>
             </div>
           </div>
@@ -175,7 +173,7 @@ export default function Footer() {
             <h3 className="text-xs font-bold uppercase tracking-wider text-brand-navy">
               Contact Details
             </h3>
-            <div className="mt-4 space-y-3.5 text-sm">
+            <div className="mt-4 space-y-3 text-sm">
               <p className="font-bold text-brand-navy">{BRAND.legalName}</p>
               <a
                 href={BRAND.mapsUrl}
@@ -184,7 +182,7 @@ export default function Footer() {
                 className="flex items-start gap-2.5 text-brand-muted transition-colors hover:text-brand-blue"
               >
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-orange" />
-                <span>{BRAND.shortAddress}</span>
+                <span>{BRAND.fullAddress}</span>
               </a>
               <a
                 href={BRAND.phoneHref}
@@ -200,6 +198,10 @@ export default function Footer() {
                 <Mail className="h-4 w-4 shrink-0 text-brand-blue" />
                 <span>{BRAND.email}</span>
               </a>
+              <div className="flex items-center gap-2.5 text-xs text-brand-muted">
+                <Globe className="h-4 w-4 shrink-0 text-brand-blue" />
+                <span>{BRAND.serviceArea}</span>
+              </div>
             </div>
           </div>
         </div>
