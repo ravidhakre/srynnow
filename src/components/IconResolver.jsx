@@ -1,0 +1,63 @@
+import React from 'react';
+import {
+  Share2,
+  Target,
+  Search,
+  Globe,
+  Cpu,
+  Megaphone,
+  BarChart3,
+  LayoutTemplate,
+  Clapperboard,
+  Palette,
+  Sparkles,
+  Lightbulb,
+  Wallet,
+  PenTool,
+  Briefcase,
+  MessageSquare,
+  Headphones,
+  SlidersHorizontal,
+  Compass,
+  FileSpreadsheet,
+  Rocket,
+  TrendingUp,
+  ClipboardCheck,
+  CheckCircle2,
+  MessageCircle,
+  LineChart,
+} from 'lucide-react';
+
+const ICONS = {
+  Share2,
+  Target,
+  Search,
+  Globe,
+  Cpu,
+  Megaphone,
+  BarChart3,
+  LayoutTemplate,
+  Clapperboard,
+  Palette,
+  Sparkles,
+  Lightbulb,
+  Wallet,
+  PenTool,
+  Briefcase,
+  MessageSquareCheck: MessageSquare,
+  Headphones,
+  SlidersHorizontal,
+  Compass,
+  FileSpreadsheet,
+  Rocket,
+  TrendingUp,
+  ClipboardCheck,
+  CheckCircle2,
+  MessageCircle,
+  LineChart,
+};
+
+export default function IconResolver({ name, className = 'h-5 w-5' }) {
+  const Icon = ICONS[name] || Sparkles;
+  return <Icon className={className} aria-hidden="true" />;
+}
