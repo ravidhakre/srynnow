@@ -1,24 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { usePageMeta, SITE_ORIGIN } from '../hooks/usePageMeta';
+import { usePageMeta } from '../hooks/usePageMeta';
 import { BRAND } from '../data/siteData';
 
 export default function TermsPage() {
-  usePageMeta({
-    title: 'Terms & Conditions | SRYN Media (SRYN MANAGEMENT PVT LTD)',
-    description:
-      'Terms and Conditions for digital marketing, social media, SEO, and website services provided by SRYN Media (SRYN MANAGEMENT PVT LTD).',
-    path: '/terms',
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-        { '@type': 'ListItem', position: 2, name: 'Terms & Conditions', item: `${SITE_ORIGIN}/terms` },
-      ],
-    },
-  });
+  usePageMeta({ routeKey: '/terms' });
 
   return (
     <div className="bg-white py-14 sm:py-20">

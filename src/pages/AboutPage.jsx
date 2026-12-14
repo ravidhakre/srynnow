@@ -9,7 +9,7 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import IconResolver from '../components/IconResolver';
-import { usePageMeta, SITE_ORIGIN } from '../hooks/usePageMeta';
+import { usePageMeta } from '../hooks/usePageMeta';
 import {
   BRAND,
   WORK_PROCESS_STEPS,
@@ -19,21 +19,7 @@ import {
 } from '../data/siteData';
 
 export default function AboutPage() {
-  usePageMeta({
-    title: 'About SRYN Media | Digital Marketing Agency in Agra, India',
-    description:
-      'Learn about SRYN Media (SRYN MANAGEMENT PVT LTD), a digital marketing agency in Patel Nagar, Agra serving local businesses and clients across India.',
-    path: '/about',
-    image: '/images/about-agency-team.jpg',
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-        { '@type': 'ListItem', position: 2, name: 'About Us', item: `${SITE_ORIGIN}/about` },
-      ],
-    },
-  });
+  usePageMeta({ routeKey: '/about' });
 
   return (
     <div className="bg-white">

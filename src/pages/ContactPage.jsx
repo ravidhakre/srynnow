@@ -2,7 +2,7 @@ import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { MapPin, Phone, Mail, Globe, MessageCircle, ExternalLink } from 'lucide-react';
 import ContactForm from '../components/ContactForm';
-import { usePageMeta, SITE_ORIGIN } from '../hooks/usePageMeta';
+import { usePageMeta } from '../hooks/usePageMeta';
 import { BRAND, getWhatsAppUrl } from '../data/siteData';
 
 export default function ContactPage() {
@@ -17,20 +17,7 @@ export default function ContactPage() {
 
   const initialService = serviceParam || defaultServiceFromIntent;
 
-  usePageMeta({
-    title: 'Contact SRYN Media | Digital Marketing Agency in Agra, India',
-    description:
-      'Contact SRYN Media (SRYN MANAGEMENT PVT LTD) in Patel Nagar, Agra 282004. Call +91 7668569852, email srynmanagement@gmail.com, or send a WhatsApp enquiry.',
-    path: '/contact',
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-        { '@type': 'ListItem', position: 2, name: 'Contact', item: `${SITE_ORIGIN}/contact` },
-      ],
-    },
-  });
+  usePageMeta({ routeKey: '/contact' });
 
   const headingByIntent = {
     'free-consultation': 'Book Your Free Digital Marketing Consultation',

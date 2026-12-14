@@ -7,15 +7,15 @@
     }
   ],
   "rewrites": [
-    { "source": "/about", "destination": "/index.html" },
-    { "source": "/contact", "destination": "/index.html" },
-    { "source": "/services/social-media-management", "destination": "/index.html" },
-    { "source": "/services/paid-ads-management", "destination": "/index.html" },
-    { "source": "/services/seo-service", "destination": "/index.html" },
-    { "source": "/services/website-development", "destination": "/index.html" },
-    { "source": "/services/business-setup-with-ai", "destination": "/index.html" },
-    { "source": "/privacy-policy", "destination": "/index.html" },
-    { "source": "/terms", "destination": "/index.html" }
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/services/social-media-management", "destination": "/services/social-media-management/index.html" },
+    { "source": "/services/paid-ads-management", "destination": "/services/paid-ads-management/index.html" },
+    { "source": "/services/seo-service", "destination": "/services/seo-service/index.html" },
+    { "source": "/services/website-development", "destination": "/services/website-development/index.html" },
+    { "source": "/services/business-setup-with-ai", "destination": "/services/business-setup-with-ai/index.html" },
+    { "source": "/privacy-policy", "destination": "/privacy-policy/index.html" },
+    { "source": "/terms", "destination": "/terms/index.html" }
   ],
   "headers": [
     {

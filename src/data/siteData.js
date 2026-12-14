@@ -1,7 +1,7 @@
 export const BRAND = {
   name: 'SRYN Media',
-  legalName: 'SRYN MANAGEMENT PVT LTD',
-  tagline: 'Digital Marketing & Business Growth Agency',
+  legalName: 'SRYN Management Pvt. Ltd.',
+  tagline: 'Digital Marketing & IT Services',
   addressLine1: '21/272/1/4-A Patel Nagar,',
   addressLine2: 'Agra, Uttar Pradesh - 282004, India',
   shortAddress: '21/272/1/4-A Patel Nagar, Agra 282004',
@@ -15,7 +15,7 @@ export const BRAND = {
   mapsUrl: 'https://maps.google.com/?q=21/272/1/4-A+Patel+Nagar+Agra+Uttar+Pradesh+282004+India',
   serviceArea: 'Agra, Uttar Pradesh & Businesses Across India',
   canonicalDescription:
-    'SRYN Media is a digital marketing and business growth agency operated by SRYN MANAGEMENT PVT LTD, based in Agra, Uttar Pradesh, India. The agency provides social media management, Meta Ads management, Google Ads management, SEO, website development, landing page development, creative designing and lead generation services for businesses.',
+    'SRYN Media is a digital marketing and IT services brand of SRYN Management Pvt. Ltd., based in Agra, Uttar Pradesh, India. The brand provides social media management, Meta Ads management, Google Ads management, SEO, website development, landing page development, creative designing, lead generation, and AI-related business solutions.',
   copyright: '© 2026 SRYN Media. All Rights Reserved.',
 };
 

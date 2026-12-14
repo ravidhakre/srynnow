@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import PricingSection from '../components/PricingSection';
 import FaqAccordion from '../components/FaqAccordion';
-import { usePageMeta, SITE_ORIGIN } from '../hooks/usePageMeta';
+import { usePageMeta } from '../hooks/usePageMeta';
 import {
   BRAND,
   CORE_SERVICE_PAGES,
@@ -21,73 +21,13 @@ export default function ServiceDetailPage() {
   const { slug } = useParams();
   const service = CORE_SERVICE_PAGES[slug];
 
-  const seoMetaBySlug = {
-    'social-media-management': {
-      title: 'Social Media Management Services in Agra & India | SRYN Media',
-      description:
-        'Social media management packages starting at ₹3,000/month by SRYN Media in Agra. Posts, reels, stories, creative design, and Facebook, Instagram & LinkedIn management.',
-    },
-    'paid-ads-management': {
-      title: 'Meta Ads, Google Ads & Lead Generation Services | SRYN Media Agra',
-      description:
-        'Strategic Meta Ads management, Google Ads management, and lead generation services in Agra and across India by SRYN Media. Advertising spend is separate from management fees.',
-    },
-    'seo-service': {
-      title: 'SEO Services in Agra, India | Search Engine Optimization | SRYN Media',
-      description:
-        'Technical SEO, on-page optimization, and local SEO services in Agra and across India by SRYN Media (SRYN MANAGEMENT PVT LTD).',
-    },
-    'website-development': {
-      title: 'Website Development & Landing Pages in Agra, India | SRYN Media',
-      description:
-        'Responsive corporate website development in Agra, conversion-focused landing pages, and digital branding services across India by SRYN Media.',
-    },
-    'business-setup-with-ai': {
-      title: 'Business Setup with AI & WhatsApp Workflows | SRYN Media India',
-      description:
-        'Organize customer enquiries with practical WhatsApp Business workflows, CRM setup, and AI-assisted business tools by SRYN Media in Agra, India.',
-    },
-  };
-
-  const currentSeo = service ? seoMetaBySlug[service.slug] : null;
-
   usePageMeta({
-    title: currentSeo ? currentSeo.title : 'Services | SRYN Media',
-    description: currentSeo
-      ? currentSeo.description
-      : 'Explore digital marketing services by SRYN Media in Agra, India.',
+    routeKey: service ? `/services/${service.slug}` : null,
+    title: service ? undefined : 'Services | SRYN Media',
+    description: service
+      ? undefined
+      : 'Explore digital marketing and IT services by SRYN Media, a brand of SRYN Management Pvt. Ltd.',
     path: service ? `/services/${service.slug}` : '/#services',
-    image: service ? service.image : '/images/hero-digital-marketing.jpg',
-    structuredData: service
-      ? {
-          '@context': 'https://schema.org',
-          '@graph': [
-            {
-              '@type': 'BreadcrumbList',
-              itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-                { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_ORIGIN}/#services` },
-                {
-                  '@type': 'ListItem',
-                  position: 3,
-                  name: service.title,
-                  item: `${SITE_ORIGIN}/services/${service.slug}`,
-                },
-              ],
-            },
-            {
-              '@type': 'Service',
-              name: service.title,
-              description: currentSeo?.description || service.subheading,
-              url: `${SITE_ORIGIN}/services/${service.slug}`,
-              provider: {
-                '@id': `${SITE_ORIGIN}/#organization`,
-              },
-              areaServed: ['Agra', 'Uttar Pradesh', 'India'],
-            },
-          ],
-        }
-      : null,
   });
 
   if (!service) {

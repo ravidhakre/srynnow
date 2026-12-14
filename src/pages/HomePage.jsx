@@ -32,12 +32,7 @@ import {
 } from '../data/siteData';
 
 export default function HomePage() {
-  usePageMeta({
-    title: 'SRYN Media | Digital Marketing Agency in Agra, India',
-    description:
-      'SRYN Media helps businesses grow online with social media management, Meta Ads, Google Ads, SEO, website development and lead generation services.',
-    path: '/',
-  });
+  usePageMeta({ routeKey: '/' });
 
   return (
     <div className="bg-white">

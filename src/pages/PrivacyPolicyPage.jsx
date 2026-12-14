@@ -1,24 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { usePageMeta, SITE_ORIGIN } from '../hooks/usePageMeta';
+import { usePageMeta } from '../hooks/usePageMeta';
 import { BRAND } from '../data/siteData';
 
 export default function PrivacyPolicyPage() {
-  usePageMeta({
-    title: 'Privacy Policy | SRYN Media (SRYN MANAGEMENT PVT LTD)',
-    description:
-      'Privacy Policy for SRYN Media operated by SRYN MANAGEMENT PVT LTD in Agra, Uttar Pradesh, India.',
-    path: '/privacy-policy',
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-        { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: `${SITE_ORIGIN}/privacy-policy` },
-      ],
-    },
-  });
+  usePageMeta({ routeKey: '/privacy-policy' });
 
   return (
     <div className="bg-white py-14 sm:py-20">
