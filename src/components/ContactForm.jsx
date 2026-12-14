@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { MessageCircle, CheckCircle2, AlertCircle, ChevronDown, Check } from 'lucide-react';
 import { INTERESTED_SERVICE_OPTIONS, getWhatsAppUrl } from '../data/siteData';
+import { trackContactFormSubmit } from '../utils/analytics';
 
-export default function ContactForm({ initialService = '' }) {
+export default function ContactForm({ initialService = '', onSubmit = null }) {
   const [formData, setFormData] = useState({
     name: '',
     businessName: '',
@@ -73,7 +74,7 @@ export default function ContactForm({ initialService = '' }) {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -93,8 +94,38 @@ export default function ContactForm({ initialService = '' }) {
     ].filter((line) => line !== null);
 
     const whatsappUrl = getWhatsAppUrl(lines.join('\n'));
+    let submissionConfirmed = false;
+
+    try {
+      if (typeof onSubmit === 'function') {
+        const result = await onSubmit({
+          service: formData.service,
+          whatsappUrl,
+        });
+        submissionConfirmed = result !== false;
+      } else {
+        const openedWindow = window.open(whatsappUrl, '_blank');
+        if (openedWindow) {
+          try {
+            openedWindow.opener = null;
+          } catch {
+            // Browser already isolated opener
+          }
+          submissionConfirmed = true;
+        }
+      }
+    } catch {
+      submissionConfirmed = false;
+    }
+
     setSubmittedUrl(whatsappUrl);
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+    if (submissionConfirmed) {
+      trackContactFormSubmit({
+        serviceCategory: formData.service,
+        pagePath: window.location.pathname,
+      });
+    }
   };
 
   const inputClass = (hasError) =>
